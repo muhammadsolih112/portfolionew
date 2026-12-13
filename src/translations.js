@@ -122,32 +122,27 @@ export const translations = {
     },
     about: {
       title: "Men haqimda",
-      description: "Men Namangan shahrida yashovchi Full-Stack dasturchiman. Men Axborot texnologiyalariga qiziqaman. Kod yozishni, veb-ilovalar va veb-saytlar yaratishni yaxshi ko'raman. Men stack texnologiyalari yordamida veb-ilovalar va klonlar yarataman. O'zim ustida ishlashni va ko'nikmalarimni oshirishni yaxshi ko'raman. Full-stack klon loyihalar yaratish mening ishtiyoqim.",
-      stats: {
-        experience: "Tajriba yillari",
-        projects: "Bajarilgan loyihalar",
-        clients: "Xursand mijozlar",
-        awards: "Mukofotlar",
-      },
+      description: "Loyihani oddiy savoldan boshlayman. Odamlar bu ilovada nima qilmoqchi? Avval asosiy funksiyani sinab ko‘raman, keyin interfeys va server qismini bir-biriga bog‘layman. Sun’iy intellektdan turli yechimlarni solishtirish va koddagi xatolarni topishda foydalanaman.",
+      stats: { experience: "Yillik tajriba", projects: "Tugallangan loyiha", clients: "Mijoz", awards: "Mukofot" },
       features: {
-        cleanCode: "Toza kod",
-        cleanCodeDesc: "Qo'llab-quvvatlanadigan, kengaytiriladigan va samarali kod yozish.",
-        modernUi: "Zamonaviy UI/UX",
-        modernUiDesc: "Vizual jihatdan ajoyib va intuitiv interfeyslar yaratish.",
-        fullStack: "Full Stack",
-        fullStackDesc: "To'liq veb-ilovalarni yaratish bo'yicha malaka.",
-        performance: "Ishlash samaradorligi",
-        performanceDesc: "Tezlik va eng yaxshi foydalanuvchi tajribasini optimallashtirish.",
+        cleanCode: "Sun’iy intellekt",
+        cleanCodeDesc: "G‘oyalarni tezda sinab ko‘raman va AI taklif qilgan kodni tekshiraman.",
+        modernUi: "Interfeys",
+        modernUiDesc: "Telefon va kompyuterda ishlatish qulay bo‘lgan sahifalar yarataman.",
+        fullStack: "Veb-ilovalar",
+        fullStackDesc: "React interfeysini Node.js orqali ma’lumotlar bazasiga ulayman.",
+        performance: "Kiberxavfsizlik",
+        performanceDesc: "Keyingi maqsadim — veb-ilovalar va foydalanuvchi ma’lumotlarini himoya qilishni o‘rganish."
       },
     },
     skills: {
-      title: "Mening ko'nikmalarim",
-      description: "Men kengaytiriladigan va samarali ilovalar yaratishga e'tibor qaratgan holda zamonaviy veb-texnologiyalarga ixtisoslashganman.",
-      categories: ["Frontend", "Backend", "Ma'lumotlar bazasi"],
+      title: "Ko‘nikmalarim",
+      description: "Interfeys uchun React, server uchun Node.js, ma’lumotlarni saqlash uchun esa MySQL bilan ishlayman.",
+      categories: ["Interfeys", "Server", "Ma’lumotlar bazasi"],
     },
     projects: {
       title: "Tanlangan loyihalar",
-      description: "Veb-dasturlashdagi ko'nikmalarim va malakamni ko'rsatadigan so'nggi loyihalarim tanlovi.",
+      description: "Jamoa ishini tashkil qilish va o‘yin serverini boshqarish uchun yaratgan ikki loyiham."
     },
     videoEdit: {
       title: "Video tahrirlash",

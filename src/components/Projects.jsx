@@ -11,7 +11,7 @@ const Projects = () => {
       title: 'TheBestTeam.uz',
       category: {
         en: 'Team Management Platform',
-        uz: 'Jamoa Boshqaruv Platformasi',
+        uz: 'Jamoani boshqarish platformasi',
         ru: 'Платформа управления командой',
       },
       image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800',
@@ -23,7 +23,7 @@ const Projects = () => {
       title: 'Bans.ByteMc.uz',
       category: {
         en: 'Ban Management System',
-        uz: 'Ban Boshqaruv Tizimi',
+        uz: 'Serverdagi cheklovlarni boshqarish tizimi',
         ru: 'Система управления банами',
       },
       image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=800',
@@ -48,7 +48,7 @@ const Projects = () => {
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {projects.map((project, i) => {
             
-            const category = project.category.en;
+            const category = project.category.uz;
             return (
               <motion.div
                 key={i}
@@ -64,8 +64,8 @@ const Projects = () => {
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-dark/60 md:opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                    <a aria-label={project.title} href={project.link} target="_blank" rel="noreferrer" className="p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-primary transition-colors">
+                  <div className="absolute inset-0 bg-dark/20 md:bg-dark/10 hover:bg-dark/50 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex justify-end items-end p-4 gap-4">
+                    <a aria-label={project.title} href={project.link} target="_blank" rel="noreferrer" className="p-3 bg-black/70 backdrop-blur-md rounded-full hover:bg-primary transition-colors">
                       <ExternalLink size={20} />
                     </a>
                     {project.github && (

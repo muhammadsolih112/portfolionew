@@ -70,3 +70,38 @@ footer {justify-content:space-between;padding:32px 0;color:#bbb9ce;font-size:14p
  .primary {padding:13px 15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body {background:radial-gradient(ellipse at 78% 10%,#16103b,transparent 36%),#050417}
+main {overflow:clip}
+#home {position:relative;isolation:isolate}
+#home:before {content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#9793ea40 1px, transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse at 78% 48%,black,transparent 60%)}
+#home small {display:inline-block;line-height:1.65}
+.section-title {background-image:linear-gradient(105deg,#fff 24%,#bfaaff 75%,#85faff);letter-spacing:-.045em}
+.glass-card {background:linear-gradient(135deg,#191632,#0b0a1b)}
+@keyframes rise {from {opacity:0;transform:translateY(28px)} to {opacity:1;transform:none}}
+@keyframes orbit {to {transform:rotate(120deg)}}
+@keyframes zoom {from {scale:1.24} to {scale:1}}
+@keyframes unveil {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){
+  #home>div>* {animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+  #home h1 {animation-delay:.1s}
+  #home p {animation-delay:.2s}
+  #home .actions {animation-delay:.3s}
+  .orbit {transform-origin:center;animation:orbit 34s linear infinite}
+  .actions a,nav a {transition:transform .25s,color .25s,box-shadow .25s}
+  .actions a:hover,nav a:hover {transform:translateY(-3px)}
+  .primary:hover {box-shadow:0 8px 36px #79e8ff38}
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+    #about .glass-card, #skills .space-y-8 {animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+    #projects img {animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    #projects h2 {animation:unveil linear both;animation-timeline:view();animation-range:entry 0% cover 27%}
+  }
+}
+@media(max-width:760px){
+ nav {font-size:clamp(10px,3vw,14px);gap:2.4vw;white-space:nowrap}
+ .mark {font-size:21px}
+ #home {padding-top:104px}
+ #home small {font-size:10px;letter-spacing:.1em}
+ #home .actions {font-size:14px}
+ .section-title {font-size:clamp(29px,8vw,40px)}
+}

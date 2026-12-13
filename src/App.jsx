@@ -6,18 +6,18 @@ import TechStack from './components/TechStack'
 import Projects from './components/Projects'
 
 const github = 'https://github.com/muhammadsolih112'
-const links = ['About', 'Skills', 'Projects', 'Contact']
+const links = {about:'Men haqimda', skills:'Ko‘nikmalar', projects:'Loyihalar', contact:'Aloqa'}
 
 export default function App() {
   const { scrollY, scrollYProgress } = useScroll()
   const reduced = useReducedMotion()
   const rotate = useTransform(scrollY, [0, 1100], [0, 115])
-  const y = useTransform(scrollY, [0, 1000], [0, 150])
+  const y = useTransform(scrollY, [0, 1000], [0, 85])
   return <MotionConfig reducedMotion="user">
     <header>
       <nav>
-        <a className="mark" href="#home" aria-label="Home">MS<span>.</span></a>
-        {links.map(label => <a key={label} href={'#'+label.toLowerCase()}>{label}</a>)}
+        <a className="mark" href="#home" aria-label="Bosh sahifa">MS<span>.</span></a>
+        {Object.entries(links).map(([id,label]) => <a key={label} href={'#'+id}>{label}</a>)}
         <a href={github} aria-label="GitHub"><Github size={21}/></a>
       </nav>
       <motion.div className="progress" style={{scaleX:scrollYProgress}}/>
@@ -25,12 +25,12 @@ export default function App() {
     <main>
       <section id="home">
         <div>
-          <small>AI & WEB DEVELOPMENT</small>
+          <small>SUN’IY INTELLEKT VA VEB-DASTURLASH</small>
           <h1>Muhammad<br/><span>Solih</span></h1>
-          <p>I build web apps with AI in Namangan, Uzbekistan. Soon, I’ll start studying cybersecurity.</p>
+          <p>Men namanganlik veb-dasturchiman. Sun’iy intellekt yordamida veb-ilovalar yarataman. Tez orada kiberxavfsizlikni o‘rganishni boshlayman.</p>
           <div className="actions">
-            <a className="primary" href="#projects">View projects <ArrowDown size={18}/></a>
-            <a href="#contact">Get in touch <ArrowUpRight size={18}/></a>
+            <a className="primary" href="#projects">Loyihalarim <ArrowDown size={18}/></a>
+            <a href="#contact">Bog‘lanish <ArrowUpRight size={18}/></a>
           </div>
         </div>
         <motion.svg aria-hidden="true" viewBox="-255 -255 510 510" style={reduced ? {} : {rotate,y}}>
@@ -39,7 +39,7 @@ export default function App() {
               <stop stopColor="#68f8ff"/><stop offset=".45" stopColor="#9080ff"/><stop offset="1" stopColor="#dc84ff"/>
             </linearGradient>
           </defs>
-          <g fill="none" stroke="url(#strand)" strokeWidth=".95">
+          <g className="orbit" fill="none" stroke="url(#strand)" strokeWidth=".95">
             {Array.from({length:150},(_,i)=>{
               const a=i*Math.PI/75
               return <ellipse key={i} cx={128+24*Math.cos(3*a)} cy="0" rx="73" ry="108"
@@ -52,15 +52,15 @@ export default function App() {
       <TechStack/>
       <Projects/>
       <motion.section id="contact" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} transition={{duration:.7}} viewport={{once:true}}>
-        <small>CONTACT</small>
-        <h2>Let’s build together.</h2>
+        <small>ALOQA</small>
+        <h2>Birga loyiha qilamizmi?</h2>
         <div className="actions">
-          <a className="primary" href="mailto:igamberdiyevmuhammadsolih77@gmail.com">Email me <ArrowUpRight size={18}/></a>
+          <a className="primary" href="mailto:igamberdiyevmuhammadsolih77@gmail.com">Xat yozish <ArrowUpRight size={18}/></a>
           <a href="https://t.me/Iego_oI">Telegram</a>
           <a href="https://instagram.com/hirooosama">Instagram</a>
         </div>
       </motion.section>
     </main>
-    <footer>© {new Date().getFullYear()} Muhammad Solih <a href="#home">Back to top ↑</a></footer>
+    <footer>© {new Date().getFullYear()} Muhammad Solih <a href="#home">Yuqoriga ↑</a></footer>
   </MotionConfig>
 }
