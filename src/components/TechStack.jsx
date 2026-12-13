@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from './Reveal';
 import { motion } from 'framer-motion';
 import { usePortfolio } from '../contexts/PortfolioContext';
 
@@ -18,10 +19,7 @@ const TechStack = () => {
     <section id="skills" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+          <Reveal
           >
             <h2 className="section-title">{t.skills.title}</h2>
             <p className="text-white/60 text-lg mb-10">
@@ -34,7 +32,7 @@ const TechStack = () => {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
 
           <div className="space-y-8">
             {technologies.map((tech, i) => (
@@ -45,10 +43,11 @@ const TechStack = () => {
                 </div>
                 <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
                   <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${tech.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.5, ease: 'easeOut', delay: i * 0.1 }}
+                    style={{width: `${tech.level}%`, transformOrigin: "left"}}
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ amount: .5 }}
+                    transition={{ duration: .85, ease: 'easeOut', delay: i * 0.035 }}
                     className={`h-full bg-gradient-to-r ${tech.color} rounded-full`}
                   />
                 </div>

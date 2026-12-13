@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import Reveal from './Reveal';
 import { ExternalLink, Github } from 'lucide-react';
 import { usePortfolio } from '../contexts/PortfolioContext';
 
@@ -50,12 +50,7 @@ const Projects = () => {
             
             const category = project.category.uz;
             return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 56, scale: .94 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: .75, ease: "easeOut", delay: i * .15 }}
+              <Reveal key={i} side={i ? 1 : -1}
                 className="glass-card overflow-hidden group"
               >
                 <div className="relative aspect-video overflow-hidden">
@@ -90,7 +85,7 @@ const Projects = () => {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </Reveal>
             );
           })}
         </div>

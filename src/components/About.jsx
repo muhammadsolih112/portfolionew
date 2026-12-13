@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import Reveal from './Reveal';
 import { Code2, Palette, Cpu, Rocket } from 'lucide-react';
 import { usePortfolio } from '../contexts/PortfolioContext';
 
@@ -24,11 +24,7 @@ const About = () => {
     <section id="about" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <Reveal
           >
             <h2 className="section-title">{t.about.title}</h2>
             <p className="text-white/60 text-lg mb-8 leading-relaxed">
@@ -42,25 +38,20 @@ const About = () => {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6"
           >
             {features.map((feature, i) => (
-              <div key={i} className="glass-card p-8 group hover:border-primary/50 transition-all duration-500">
+              <Reveal key={i} side={i%2 ? 1 : -1} className="glass-card p-8 group hover:border-primary/50 transition-colors duration-500">
                 <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   {feature.icon}
                 </div>
                 <h3 className="text-xl font-semibold mb-3 text-white">{feature.title}</h3>
                 <p className="text-sm text-white/60 leading-relaxed">{feature.desc}</p>
-              </div>
+              </Reveal>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -12,7 +12,7 @@ export default function App() {
   const { scrollY, scrollYProgress } = useScroll()
   const reduced = useReducedMotion()
   const rotate = useTransform(scrollY, [0, 1100], [0, 115])
-  const y = useTransform(scrollY, [0, 1000], [0, 85])
+  const y = useTransform(scrollY, [0, 1000], [0, -65])
   return <MotionConfig reducedMotion="user">
     <header>
       <nav>
@@ -40,10 +40,10 @@ export default function App() {
             </linearGradient>
           </defs>
           <g className="orbit" fill="none" stroke="url(#strand)" strokeWidth=".95">
-            {Array.from({length:150},(_,i)=>{
-              const a=i*Math.PI/75
+            {Array.from({length:100},(_,i)=>{
+              const a=i*Math.PI/50
               return <ellipse key={i} cx={128+24*Math.cos(3*a)} cy="0" rx="73" ry="108"
-                transform={'rotate('+i*2.4+') rotate('+i*3.6+' '+(128+24*Math.cos(3*a))+' 0)'}/>
+                transform={'rotate('+i*3.6+') rotate('+i*5.4+' '+(128+24*Math.cos(3*a))+' 0)'}/>
             })}
           </g>
         </motion.svg>
@@ -51,7 +51,7 @@ export default function App() {
       <About/>
       <TechStack/>
       <Projects/>
-      <motion.section id="contact" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} transition={{duration:.7}} viewport={{once:true}}>
+      <motion.section id="contact" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} transition={{duration:.7}} viewport={{amount:.2}}>
         <small>ALOQA</small>
         <h2>Birga loyiha qilamizmi?</h2>
         <div className="actions">
