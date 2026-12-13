@@ -17,7 +17,7 @@ const Projects = () => {
       image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800',
       tags: ['React', 'Node.js', 'MongoDB'],
       link: 'https://thebestteam.uz',
-      github: '#',
+      github: null,
     },
     {
       title: 'Bans.ByteMc.uz',
@@ -29,7 +29,7 @@ const Projects = () => {
       image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=800',
       tags: ['React', 'Express', 'MySQL'],
       link: 'https://bans.bytemc.uz',
-      github: '#',
+      github: null,
     },
   ];
 
@@ -47,15 +47,15 @@ const Projects = () => {
 
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {projects.map((project, i) => {
-            const { language } = usePortfolio();
-            const category = project.category[language] || project.category.en;
+            
+            const category = project.category.en;
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 56, scale: .94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ duration: .75, ease: "easeOut", delay: i * .15 }}
                 className="glass-card overflow-hidden group"
               >
                 <div className="relative aspect-video overflow-hidden">
@@ -64,11 +64,11 @@ const Projects = () => {
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                    <a href={project.link} target="_blank" rel="noreferrer" className="p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-primary transition-colors">
+                  <div className="absolute inset-0 bg-dark/60 md:opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                    <a aria-label={project.title} href={project.link} target="_blank" rel="noreferrer" className="p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-primary transition-colors">
                       <ExternalLink size={20} />
                     </a>
-                    {project.github !== '#' && (
+                    {project.github && (
                       <a href={project.github} target="_blank" rel="noreferrer" className="p-3 bg-white/10 backdrop-blur-md rounded-full hover:bg-primary transition-colors">
                         <Github size={20} />
                       </a>

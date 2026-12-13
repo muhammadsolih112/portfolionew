@@ -18,7 +18,7 @@ export const translations = {
     },
     about: {
       title: "About Me",
-      description: "I am a Full-Stack developer living in Namangan city. I am passionate about Information Technology. I enjoy writing code, building web applications and websites. I create web applications and clones using stack technologies. I like working on myself and improving my skills. Creating full-stack clone projects is my passion.",
+      description: "I’m a web developer based in Namangan. I use AI to explore ideas, write code and work through bugs. My next step is studying cybersecurity so I can better understand how to protect the apps I build.",
       stats: {
         experience: "Years Experience",
         projects: "Projects Completed",
@@ -26,14 +26,14 @@ export const translations = {
         awards: "Awards",
       },
       features: {
-        cleanCode: "Clean Code",
-        cleanCodeDesc: "Writing maintainable, scalable, and efficient code.",
+        cleanCode: "AI-assisted development",
+        cleanCodeDesc: "Exploring different solutions with AI and checking the results.",
         modernUi: "Modern UI/UX",
         modernUiDesc: "Creating visually stunning and intuitive interfaces.",
         fullStack: "Full Stack",
         fullStackDesc: "Expertise in building complete web applications.",
-        performance: "Performance",
-        performanceDesc: "Optimizing for speed and best user experience.",
+        performance: "Cybersecurity",
+        performanceDesc: "My next area of study, with a focus on web security.",
       },
     },
     skills: {

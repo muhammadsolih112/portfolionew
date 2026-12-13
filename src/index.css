@@ -36,3 +36,37 @@
     @apply text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-white via-white to-primary/50 bg-clip-text text-transparent;
   }
 }
+
+html {scroll-behavior:smooth;scroll-padding-top:76px}
+header {position:fixed;inset:0 0 auto;z-index:30;background:#06051ae6;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff15}
+nav,main,footer {width:min(1160px,91%);margin:auto}
+nav,footer,.actions,.actions a {display:flex;align-items:center;gap:1em}
+nav {height:74px;gap:clamp(12px,3vw,44px);font-size:15px}
+.mark {font-weight:900;font-size:28px;letter-spacing:-2px;margin-right:auto}
+.mark span,small,a:hover {color:#94eaff}
+.progress {height:2px;background:linear-gradient(90deg,#975aff,#66efff);transform-origin:left}
+#home {min-height:94svh;padding:115px 0 55px;display:grid;grid-template-columns:55% 45%;align-items:center}
+#home svg[viewBox^="-255"] {width:100%;filter:drop-shadow(0 0 13px #874bffaa);background:radial-gradient(closest-side,#681eaf42,transparent)}
+small {font:600 12px monospace;letter-spacing:.17em}
+h1 {font-size:clamp(52px,8.1vw,104px);letter-spacing:-.075em;font-weight:750;line-height:.98;margin:26px 0}
+h1 span {background:linear-gradient(110deg,#a688ff,#81ebff);background-clip:text;color:transparent}
+#home p {max-width:465px;font-size:clamp(17px,1.5vw,21px);line-height:1.6;color:#c0bfd5}
+.actions {margin-top:32px;flex-wrap:wrap;gap:24px;font-weight:600}
+.actions a {gap:8px}
+.primary {background:#b9a6ff;color:#100923;padding:14px 21px;border-radius:30px}
+.primary:hover {background:#92eaff;color:#100923}
+main section+section,footer {border-top:1px solid #ffffff20}
+main .container {padding-inline:0}
+#contact {padding:100px 0}
+#contact h2 {font-size:clamp(36px,6vw,78px);letter-spacing:-.055em;font-weight:700}
+footer {justify-content:space-between;padding:32px 0;color:#bbb9ce;font-size:14px}
+@media(max-width:760px){
+ #home {grid-template-columns:1fr;gap:30px}
+ h1 {font-size:15vw}
+ #home svg[viewBox^="-255"] {max-width:390px;margin:auto}
+ nav,.actions,footer {font-size:13px}
+ nav a:last-child {display:none}
+ .actions {gap:15px}
+ .primary {padding:13px 15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
